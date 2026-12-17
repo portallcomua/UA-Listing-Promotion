@@ -19,6 +19,11 @@ final class UALP_Engine {
         add_filter('hivepress/v1/templates/listing_edit_block/blocks', array(__CLASS__, 'add_listing_badges'), 20, 2);
         add_filter('manage_hp_listing_posts_columns', array(__CLASS__, 'admin_column'));
         add_action('manage_hp_listing_posts_custom_column', array(__CLASS__, 'render_admin_column'), 10, 2);
+        add_action('wp_enqueue_scripts', array(__CLASS__, 'frontend_assets'));
+    }
+
+    public static function frontend_assets() {
+        wp_enqueue_style('ualp-frontend', UALP_URL . 'assets/css/admin.css', array(), UALP_VERSION);
     }
 
     public static function schedule_expiration() {
@@ -146,7 +151,18 @@ final class UALP_Engine {
         $featured = self::has_type($listing_id, 'featured') || self::has_type($listing_id, 'vip');
         $listing = \\HivePress\\Models\\Listing::query()->get_by_id($listing_id);
         if (!$listing) { return; }
-        $listing->fill(array('featured' => (bool) $featured))->save(array('featured'));
+        $original_key = '_ualp_original_featured';
+        if ($featured) {
+            if (!metadata_exists('post', $listing_id, $original_key)) {
+                $original = method_exists($listing, 'get_featured') ? (bool) $listing->get_featured() : false;
+                update_post_meta($listing_id, $original_key, $original ? 1 : 0);
+            }
+            $listing->fill(array('featured' => true))->save(array('featured'));
+        } elseif (metadata_exists('post', $listing_id, $original_key)) {
+            $original = (bool) get_post_meta($listing_id, $original_key, true);
+            $listing->fill(array('featured' => $original))->save(array('featured'));
+            delete_post_meta($listing_id, $original_key);
+        }
     }
 
     public static function add_listing_badges($blocks, $template) {
