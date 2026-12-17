@@ -59,7 +59,7 @@ jobs:
           rm -rf build dist
           mkdir -p build/pro/ua-listing-promotion build/wporg/ua-listing-promotion dist
           rsync -a --exclude='.git' --exclude='build' --exclude='dist' --exclude='.github' --exclude='README.md' --exclude='wordpress-org-assets' ./ build/pro/ua-listing-promotion/
-          rsync -a --exclude='.git' --exclude='build' --exclude='dist' --exclude='.github' --exclude='README.md' --exclude='includes/class-ualp-updater.php' --exclude='includes/class-ualp-paybox.php' --exclude='wordpress-org-assets' ./ build/wporg/ua-listing-promotion/
+          rsync -a --exclude='.git' --exclude='build' --exclude='dist' --exclude='.github' --exclude='README.md' --exclude='includes/class-ualp-updater.php' --exclude='includes/class-ualp-paybox.php' --exclude='includes/class-ualp-commerce.php' --exclude='wordpress-org-assets' ./ build/wporg/ua-listing-promotion/
           sed -i "s/define('UALP_EDITION', 'pro')/define('UALP_EDITION', 'wporg')/" build/wporg/ua-listing-promotion/ua-listing-promotion.php
           rsvg-convert -w 128 -h 128 wordpress-org-assets/icon.svg > dist/icon-128x128.png
           rsvg-convert -w 256 -h 256 wordpress-org-assets/icon.svg > dist/icon-256x256.png
