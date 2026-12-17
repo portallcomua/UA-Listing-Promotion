@@ -20,6 +20,7 @@ final class UALP_Commerce {
         add_action('admin_post_ualp_reconcile', array(__CLASS__, 'reconcile'));
         add_action('admin_post_ualp_save_payment_settings', array(__CLASS__, 'save_settings'));
         add_action('rest_api_init', array(__CLASS__, 'routes'));
+        add_action('init', array(__CLASS__, 'maybe_install'), 1);
     }
 
     public static function table() {
@@ -58,6 +59,11 @@ final class UALP_Commerce {
             KEY status (status)
         ) {$collate};";
         dbDelta($sql);
+        update_option('ualp_db_version', UALP_VERSION, false);
+    }
+
+    public static function maybe_install() {
+        if (get_option('ualp_db_version') !== UALP_VERSION) { self::activate(); }
     }
 
     public static function settings() {
@@ -205,7 +211,7 @@ final class UALP_Commerce {
         global $wpdb;
         $rows = $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . self::table() . ' WHERE user_id=%d ORDER BY id DESC LIMIT 100', get_current_user_id()));
         ob_start(); ?><div class="ualp-dashboard"><h3><?php esc_html_e('My promotion history', 'ua-listing-promotion'); ?></h3><table><thead><tr><th><?php esc_html_e('Listing', 'ua-listing-promotion'); ?></th><th><?php esc_html_e('Package', 'ua-listing-promotion'); ?></th><th><?php esc_html_e('Date', 'ua-listing-promotion'); ?></th><th><?php esc_html_e('Payment', 'ua-listing-promotion'); ?></th><th><?php esc_html_e('Status', 'ua-listing-promotion'); ?></th></tr></thead><tbody>
-        <?php foreach ($rows as $r) : ?><tr><td><?php echo esc_html(get_the_title($r->listing_id)); ?></td><td><?php echo esc_html($r->package_name); ?></td><td><?php echo esc_html($r->created_at); ?></td><td><?php echo esc_html($r->gateway . ' — ' . $r->amount . ' ' . $r->currency); ?></td><td><?php echo esc_html($r->status); ?></td></tr><?php endforeach; ?>
+        <?php foreach ($rows as $r) : $types = (array) json_decode($r->promotion_types, true); $still_active = false; foreach ($types as $type) { if (UALP_Engine::has_type((int) $r->listing_id, $type)) { $still_active = true; break; } } $display_status = in_array($r->status, array('active','confirmed','trust_pending'), true) ? ($still_active ? $r->status : 'expired') : $r->status; ?><tr><td><?php echo esc_html(get_the_title($r->listing_id)); ?></td><td><?php echo esc_html($r->package_name); ?></td><td><?php echo esc_html($r->created_at); ?></td><td><?php echo esc_html($r->gateway . ' — ' . $r->amount . ' ' . $r->currency); ?></td><td><?php echo esc_html($display_status); ?></td></tr><?php endforeach; ?>
         </tbody></table></div><?php return ob_get_clean();
     }
 
@@ -336,6 +342,17 @@ final class UALP_Commerce {
         if (count($matches) !== 1) { return new WP_REST_Response(array('error'=>'More than one pending order matches this payment. Cancel duplicate checkouts and retry.'),409); }
         $tx = $matches[0];
         $amount = (float)self::value($payment,'gross',self::value($payment,'amount',0));
+        if (in_array($event, array('payment.refund','payment.dispute.closed','payment.dispute.lost','license.cancelled','license.canceled','license.deactivated','license.expired','license.deleted'), true)) {
+            $ref = (string)self::value($payment,'id',self::value($data,'id',''));
+            if ($ref) {
+                $old = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE gateway='freemius' AND gateway_ref=%s",$ref));
+                if ($old) {
+                    foreach ((array)json_decode($old->promotion_types,true) as $type) { UALP_Engine::revoke((int)$old->listing_id,$type); }
+                    $wpdb->update($table,array('status'=>'refunded','updated_at'=>current_time('mysql',true),'notes'=>'Promotion revoked by signed Freemius refund/revocation webhook.'),array('id'=>(int)$old->id));
+                }
+            }
+            return new WP_REST_Response(array('received'=>true,'revoked'=>true),200);
+        }
         if ('payment.created' !== $event || $amount <= 0) { return new WP_REST_Response(array('received'=>true,'ignored'=>true),200); }
         $types = json_decode($tx->promotion_types,true);
         foreach ((array)$types as $type) { UALP_Engine::grant((int)$tx->listing_id,$type,(int)$tx->duration,'freemius',$payment_id); }
