@@ -59,11 +59,11 @@ final class UALP_Commerce {
             KEY status (status)
         ) {$collate};";
         dbDelta($sql);
-        update_option('ualp_db_version', UALP_VERSION, false);
+        update_option('ualp_commerce_db_version', UALP_VERSION, false);
     }
 
     public static function maybe_install() {
-        if (get_option('ualp_db_version') !== UALP_VERSION) { self::activate(); }
+        if (get_option('ualp_commerce_db_version') !== UALP_VERSION) { self::activate(); }
     }
 
     public static function settings() {
