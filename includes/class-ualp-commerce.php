@@ -61,7 +61,7 @@ final class UALP_Commerce {
     }
 
     public static function settings() {
-        return wp_parse_args(get_option(self::OPTION, array()), array(
+        $settings = wp_parse_args(get_option(self::OPTION, array()), array(
             'freemius_product_id' => '',
             'freemius_secret_key' => '',
             'freemius_checkout_url' => '',
@@ -72,6 +72,18 @@ final class UALP_Commerce {
             'whitelist_emails' => '',
             'whitelist_domains' => '',
         ));
+        // Reuse the existing UAPM Pay Box service when it is available; the plugin remains standalone.
+        if (class_exists('UAPM\\\\PayBox\\\\UPB_Services')) {
+            $service_class = 'UAPM\\\\PayBox\\\\UPB_Services';
+            if (is_callable(array($service_class, 'by_slug'))) {
+                $service = call_user_func(array($service_class, 'by_slug'), 'ua-listing-promotion');
+                if (is_array($service)) {
+                    $map = array('freemius_product_id'=>'freemius_product_id','freemius_secret_key'=>'freemius_secret_key','freemius_checkout_url'=>'freemius_checkout_url','privat_url'=>'privat_konvert_url','privat_payee'=>'privat_konvert_payee','privat_details'=>'privat_konvert_details','whitelist_emails'=>'whitelist_emails','whitelist_domains'=>'whitelist_domains');
+                    foreach ($map as $target=>$source) { if (!empty($service[$source])) { $settings[$target] = $service[$source]; } }
+                }
+            }
+        }
+        return $settings;
     }
 
     public static function admin_menu() {
@@ -249,7 +261,7 @@ final class UALP_Commerce {
             wp_redirect(esc_url_raw($url)); exit;
         }
         $plans = get_option('ualp_freemius_plan_map', array());
-        $plan = isset($plans[$package_id]) ? sanitize_text_field($plans[$package_id]) : '';
+        $plan = isset($plans[$package_id]) ? sanitize_text_field($plans[$package_id]) : '';\n        if (!$plan && class_exists('UAPM\\\\PayBox\\\\UPB_Services')) { $svc = call_user_func(array('UAPM\\\\PayBox\\\\UPB_Services', 'by_slug'), 'ua-listing-promotion'); $plan = is_array($svc) ? sanitize_text_field($svc['freemius_plan_id'] ?? '') : ''; }
         if (empty($s['freemius_product_id']) || empty($s['freemius_secret_key']) || !$plan) {
             wp_die(esc_html__('Freemius product, webhook secret and a plan ID for this package must be configured first.', 'ua-listing-promotion'));
         }
@@ -296,6 +308,12 @@ final class UALP_Commerce {
         $payment = is_array($event_data['payment'] ?? null) ? $event_data['payment'] : (is_array($objects['payment'] ?? null) ? $objects['payment'] : array());
         $license = is_array($event_data['license'] ?? null) ? $event_data['license'] : (is_array($objects['license'] ?? null) ? $objects['license'] : array());
         $user = is_array($event_data['user'] ?? null) ? $event_data['user'] : (is_array($objects['user'] ?? null) ? $objects['user'] : array());
+        foreach ($objects as $object) {
+            if (!is_array($object)) { continue; }
+            if (!$payment && isset($object['license_id'], $object['plan_id'])) { $payment = $object; }
+            if (!$license && isset($object['secret_key'], $object['id'])) { $license = $object; }
+            if (!$user && !empty($object['email'])) { $user = $object; }
+        }
         $product = (string)self::value($data,'plugin_id',self::value($license,'plugin_id',''));
         $plan = (string)self::value($license,'plan_id',self::value($event_data,'plan_id',self::value($payment,'plan_id',self::value($data,'plan_id',''))));
         $email = sanitize_email((string)self::value($user,'email',self::value($data,'user.email',self::value($event_data,'email',self::value($license,'email','')))));
