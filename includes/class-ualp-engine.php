@@ -159,7 +159,7 @@ final class UALP_Engine {
         $original_key = '_ualp_original_featured';
         if ($featured) {
             if (!metadata_exists('post', $listing_id, $original_key)) {
-                $original = method_exists($listing, 'get_featured') ? (bool) $listing->get_featured() : false;
+                $original = method_exists($listing, 'is_featured') ? (bool) $listing->is_featured() : (method_exists($listing, 'get_featured') ? (bool) $listing->get_featured() : false);
                 update_post_meta($listing_id, $original_key, $original ? 1 : 0);
             }
             $listing->fill(array('featured' => true))->save(array('featured'));
@@ -202,29 +202,25 @@ final class UALP_Engine {
     public static function add_listing_badges($blocks, $template) {
         $listing = is_object($template) && method_exists($template, 'get_context') ? $template->get_context('listing') : null;
         if (!$listing || !method_exists($listing, 'get_id')) { return $blocks; }
-        $labels = array();
+
+        $classes = array();
         $map = array(
-            'vip' => __('VIP', 'ua-listing-promotion'),
-            'featured' => __('Featured', 'ua-listing-promotion'),
-            'top' => __('Top', 'ua-listing-promotion'),
-            'highlight' => __('Highlighted', 'ua-listing-promotion'),
+            'vip' => 'ualp-vip',
+            'featured' => 'ualp-featured',
+            'top' => 'ualp-top',
+            'highlight' => 'ualp-highlight',
         );
         foreach (self::get_promotions($listing->get_id(), true) as $item) {
-            if (isset($map[$item['type']])) { $labels[$item['type']] = $map[$item['type']]; }
+            if (isset($map[$item['type']])) { $classes[] = $map[$item['type']]; }
         }
-        if (!$labels) { return $blocks; }
 
-        $html = '<span class="ualp-badges">';
-        foreach ($labels as $type => $label) {
-            $html .= '<span class="ualp-badge ualp-badge--' . esc_attr($type) . '">' . esc_html($label) . '</span>';
+        if ($classes && function_exists('hivepress') && isset(hivepress()->template) && is_callable(array(hivepress()->template, 'merge_blocks'))) {
+            $blocks = hivepress()->template->merge_blocks($blocks, array(
+                'listing_container' => array(
+                    'attributes' => array('class' => $classes),
+                ),
+            ));
         }
-        $html .= '</span>';
-
-        $blocks['listing_container']['blocks']['ualp_badges'] = array(
-            'type' => 'content',
-            'content' => $html,
-            '_order' => 1,
-        );
         return $blocks;
     }
 
