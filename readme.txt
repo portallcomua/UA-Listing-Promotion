@@ -4,15 +4,15 @@ Tags: hivepress, listings, featured, promotion, marketplace
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Listing promotion framework for HivePress marketplaces. Promotion types and paid checkout features are under development.
+Free HivePress listing promotion tools for WordPress marketplaces. The free edition includes listing promotion labels, featured status synchronization and automatic expiry; paid checkout is available in the separate UAServer PRO edition.
 
 == Description ==
 
-UA Listing Promotion is being built as a modular listing promotion extension for HivePress.
+UA Listing Promotion adds promotion management to HivePress marketplaces without requiring WooCommerce.
 
 Planned features include:
 * Featured listing display.
