@@ -191,16 +191,22 @@ final class UALP_Commerce {
         $user = wp_get_current_user();
         $s = self::settings();
         $packages = UALP_Admin::packages();
+        $plans = get_option('ualp_freemius_plan_map', array());
+        $uapm_plan = '';
+        if (class_exists('UAPM\\PayBox\\UPB_Services')) {
+            $svc = call_user_func(array('UAPM\\PayBox\\UPB_Services', 'by_slug'), 'ua-listing-promotion');
+            $uapm_plan = is_array($svc) ? sanitize_text_field($svc['freemius_plan_id'] ?? '') : '';
+        }
         $listings = self::user_listings($user->ID);
         if (!$listings) { return '<p>' . esc_html__('You do not have any listings yet.', 'ua-listing-promotion') . '</p>'; }
         ob_start(); ?>
         <div class="ualp-store"><h3><?php esc_html_e('Promote your listing', 'ua-listing-promotion'); ?></h3>
-        <?php foreach ($packages as $p) : if (empty($p['enabled'])) { continue; } ?>
+        <?php foreach ($packages as $p) : if (empty($p['enabled'])) { continue; } $plan_id = sanitize_text_field($plans[$p['id']] ?? $uapm_plan); $fs_on = !empty($s['freemius_product_id']) && !empty($s['freemius_secret_key']) && !empty($plan_id) && (float)$p['price'] > 0; $pk_on = !empty($s['privat_url']) && (float)$p['price'] > 0; ?>
             <div class="ualp-package"><h4><?php echo esc_html($p['name']); ?></h4><p><?php echo esc_html($p['price'] . ' ' . $s['currency'] . ' · ' . (int)$p['duration'] . ' ' . __('days', 'ua-listing-promotion')); ?></p>
-            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ualp_purchase"><input type="hidden" name="package_id" value="<?php echo esc_attr($p['id']); ?>"><?php wp_nonce_field('ualp_purchase_' . $p['id']); ?>
+            <?php if ($fs_on || $pk_on) : ?><form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ualp_purchase"><input type="hidden" name="package_id" value="<?php echo esc_attr($p['id']); ?>"><?php wp_nonce_field('ualp_purchase_' . $p['id']); ?>
             <label><?php esc_html_e('Your listing', 'ua-listing-promotion'); ?> <select name="listing_id" required><?php foreach ($listings as $listing) : ?><option value="<?php echo (int)$listing->ID; ?>"><?php echo esc_html($listing->post_title); ?></option><?php endforeach; ?></select></label>
-            <label><?php esc_html_e('Payment method', 'ua-listing-promotion'); ?> <select name="gateway"><option value="freemius">Freemius</option><option value="privat">Privat Konvert</option></select></label>
-            <button type="submit"><?php esc_html_e('Continue to payment', 'ua-listing-promotion'); ?></button></form></div>
+            <?php if ($fs_on && $pk_on) : ?><label><?php esc_html_e('Payment method', 'ua-listing-promotion'); ?> <select name="gateway"><option value="freemius">Freemius</option><option value="privat">Privat Konvert</option></select></label><?php elseif ($fs_on) : ?><input type="hidden" name="gateway" value="freemius"><?php else : ?><input type="hidden" name="gateway" value="privat"><?php endif; ?>
+            <button type="submit"><?php esc_html_e('Continue to payment', 'ua-listing-promotion'); ?></button></form><?php else : ?><p><?php esc_html_e('Payment options are not configured for this package yet.', 'ua-listing-promotion'); ?></p><?php endif; ?></div>
         <?php endforeach; ?>
         <?php if (self::whitelist_match($user->user_email)) : ?><form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ualp_whitelist_activate"><?php wp_nonce_field('ualp_whitelist_activate'); ?><label><?php esc_html_e('Whitelist activation — select listing', 'ua-listing-promotion'); ?> <select name="listing_id"><?php foreach ($listings as $listing) : ?><option value="<?php echo (int)$listing->ID; ?>"><?php echo esc_html($listing->post_title); ?></option><?php endforeach; ?></select></label><select name="package_id"><?php foreach ($packages as $p) : if (!empty($p['enabled'])) : ?><option value="<?php echo esc_attr($p['id']); ?>"><?php echo esc_html($p['name']); ?></option><?php endif; endforeach; ?></select><button type="submit"><?php esc_html_e('Activate from whitelist', 'ua-listing-promotion'); ?></button></form><?php endif; ?>
         </div><?php return ob_get_clean();
@@ -247,7 +253,7 @@ final class UALP_Commerce {
         $listing_id = absint($_POST['listing_id'] ?? 0);
         $gateway = sanitize_key(wp_unslash($_POST['gateway'] ?? ''));
         $package = self::package_by_id($package_id);
-        if (!$package || !self::owns_listing($listing_id, $uid) || !in_array($gateway, array('freemius','privat'), true)) { wp_die(esc_html__('Invalid purchase request.', 'ua-listing-promotion')); }
+        if (!$package || (float)($package['price'] ?? 0) <= 0 || !self::owns_listing($listing_id, $uid) || !in_array($gateway, array('freemius','privat'), true)) { wp_die(esc_html__('Invalid purchase request.', 'ua-listing-promotion')); }
         $user = wp_get_current_user();
         $s = self::settings();
         $tx = self::insert_transaction(array(
