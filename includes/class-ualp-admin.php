@@ -42,7 +42,7 @@ final class UALP_Admin {
         ?>
         <div class="wrap ualp-admin">
             <h1><?php esc_html_e('UA Listing Promotion', 'ua-listing-promotion'); ?></h1>
-            <p><?php esc_html_e('Configure the promotion packages shown to marketplace users. Set prices in the site's currency; default prices are zero until configured.', 'ua-listing-promotion'); ?></p>
+            <p><?php esc_html_e('Configure the promotion packages shown to marketplace users. Set prices in the site currency; default prices are zero until configured.', 'ua-listing-promotion'); ?></p>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                 <input type="hidden" name="action" value="ualp_save_packages">
                 <?php wp_nonce_field('ualp_save_packages'); ?>
