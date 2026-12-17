@@ -6,6 +6,7 @@ final class UALP_Updater {
     const CACHE = 'ualp_github_release_v1';
 
     public static function init() {
+        add_filter('update_plugins_github.com', array(__CLASS__, 'update_uri'), 10, 4);
         add_filter('pre_set_site_transient_update_plugins', array(__CLASS__, 'inject_update'));
         add_filter('plugins_api', array(__CLASS__, 'plugin_info'), 20, 3);
         add_filter('upgrader_source_selection', array(__CLASS__, 'fix_directory'), 10, 4);
@@ -57,6 +58,18 @@ final class UALP_Updater {
             'requires' => '6.0',
             'requires_php' => '7.4',
         );
+    }
+
+    public static function update_uri($update, $plugin_data, $plugin_file, $locales = array()) {
+        if (UALP_BASENAME !== $plugin_file) { return $update; }
+        $uri = isset($plugin_data['UpdateURI']) ? (string) $plugin_data['UpdateURI'] : '';
+        if (strtolower((string) wp_parse_url($uri, PHP_URL_HOST)) !== 'github.com') { return $update; }
+        if (strcasecmp(trim((string) wp_parse_url($uri, PHP_URL_PATH), '/'), UALP_REPO) !== 0) { return $update; }
+
+        $payload = self::payload(self::release());
+        if (!$payload) { return $update; }
+        if (!version_compare($payload->new_version, UALP_VERSION, '>')) { return false; }
+        return $payload;
     }
 
     public static function inject_update($transient) {
