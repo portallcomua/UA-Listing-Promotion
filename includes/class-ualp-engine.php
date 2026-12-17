@@ -149,7 +149,7 @@ final class UALP_Engine {
     public static function sync_hivepress_featured($listing_id) {
         if (!class_exists('HivePress\\Models\\Listing')) { return; }
         $featured = self::has_type($listing_id, 'featured') || self::has_type($listing_id, 'vip');
-        $listing = \\HivePress\\Models\\Listing::query()->get_by_id($listing_id);
+        $listing = \HivePress\Models\Listing::query()->get_by_id($listing_id);
         if (!$listing) { return; }
         $original_key = '_ualp_original_featured';
         if ($featured) {
