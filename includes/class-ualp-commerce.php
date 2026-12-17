@@ -261,7 +261,8 @@ final class UALP_Commerce {
             wp_redirect(esc_url_raw($url)); exit;
         }
         $plans = get_option('ualp_freemius_plan_map', array());
-        $plan = isset($plans[$package_id]) ? sanitize_text_field($plans[$package_id]) : '';\n        if (!$plan && class_exists('UAPM\\PayBox\\UPB_Services')) { $svc = call_user_func(array('UAPM\\PayBox\\UPB_Services', 'by_slug'), 'ua-listing-promotion'); $plan = is_array($svc) ? sanitize_text_field($svc['freemius_plan_id'] ?? '') : ''; }
+        $plan = isset($plans[$package_id]) ? sanitize_text_field($plans[$package_id]) : '';
+        if (!$plan && class_exists('UAPM\\PayBox\\UPB_Services')) { $svc = call_user_func(array('UAPM\\PayBox\\UPB_Services', 'by_slug'), 'ua-listing-promotion'); $plan = is_array($svc) ? sanitize_text_field($svc['freemius_plan_id'] ?? '') : ''; }
         if (empty($s['freemius_product_id']) || empty($s['freemius_secret_key']) || !$plan) {
             wp_die(esc_html__('Freemius product, webhook secret and a plan ID for this package must be configured first.', 'ua-listing-promotion'));
         }
