@@ -5,14 +5,14 @@ Author: UAServer — https://uaserver.pp.ua/
 
 UA Listing Promotion is a HivePress extension for paid promotion of marketplace listings. This repository is prepared for the standard UAServer commercial WordPress plugin workflow.
 
-## Planned product architecture
+## Implemented in the current PRO source
 
 - Standalone edition for WordPress + HivePress, without requiring WooCommerce.
 - A separate WooCommerce add-on that exposes promotion packages as virtual products and connects orders to the shared promotion engine.
 - Shared promotion engine for promotion types, durations, activation/expiration, listing ownership checks, payment ledger and administration.
-- Freemius: redirect to a configured Freemius Checkout URL; activate only after a verified callback/webhook.
-- Privat Konvert: optional payment method. Before payment, show the signed-in account email and a copy button, with instructions to include that email in the payment comment. The agreed flow activates immediately and records the transaction for later administrator reconciliation. This is a trust-based instant-activation flow, not confirmation of bank settlement.
-- UA Project Manager: optional product/service administration integration. Core promotion and payment records must work without UAPM.
+- Freemius checkout per configured package plan; activation requires a signed production `payment.created` webhook matching the product, plan, purchaser email and one pending order.
+- Privat Konvert: optional redirect; promotion is activated immediately on redirect and the transaction is marked `trust_pending` for later administrator reconciliation. This is a trust-based instant-activation flow, not confirmation of bank settlement.
+- UA Project Manager: optional Pay Box service settings are reused when UAPM is installed; standalone settings remain available without UAPM.
 
 ## Standard UAServer release package
 
