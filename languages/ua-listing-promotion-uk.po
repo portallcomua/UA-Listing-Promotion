@@ -1,27 +1,276 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: UA Listing Promotion 0.1.0\n"
+"Project-Id-Version: UA Listing Promotion 0.3.0\n"
 "Language: uk\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "MIME-Version: 1.0\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: includes/class-ualp-core.php
-msgid "UA Listing Promotion:"
-msgstr "UA Listing Promotion:"
+msgid "Action"
+msgstr "Дія"
 
-#: includes/class-ualp-core.php
-msgid "HivePress is not detected. Install and activate HivePress to use listing promotion."
-msgstr "HivePress не знайдено. Встановіть та активуйте HivePress, щоб користуватися просуванням оголошень."
+msgid "Activate from whitelist"
+msgstr "Активувати за білим списком"
 
-#: includes/class-ualp-core.php
-msgid "More UAServer projects"
-msgstr "Інші проєкти UAServer"
+msgid "Active promotions"
+msgstr "Активні просування"
 
-#: includes/class-ualp-core.php
+msgid "Add package"
+msgstr "Додати пакет"
+
+msgid "Administrator-only manual grant. Customer payments are not simulated."
+msgstr "Ручне надання просування доступне лише адміністратору. Оплата клієнта не імітується."
+
 msgid "All UAServer projects"
 msgstr "Усі проєкти UAServer"
 
-#: includes/class-ualp-updater.php
+msgid "Amount"
+msgstr "Сума"
+
+msgid "Apply"
+msgstr "Застосувати"
+
+msgid "Checkout URL (optional)"
+msgstr "Посилання на оплату (необов’язково)"
+
+msgid "Configure the promotion packages shown to marketplace users. Set prices in the site currency; default prices are zero until configured."
+msgstr "Налаштуйте пакети просування для користувачів маркетплейсу. Вказуйте ціни у валюті сайту; початково ціни дорівнюють нулю."
+
+msgid "Confirm"
+msgstr "Підтвердити"
+
+msgid "Continue to payment"
+msgstr "Перейти до оплати"
+
+msgid "Could not create transaction."
+msgstr "Не вдалося створити транзакцію."
+
+msgid "Currency"
+msgstr "Валюта"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "days"
+msgstr "днів"
+
+msgid "Days"
+msgstr "Днів"
+
+msgid "display available packages on a page."
+msgstr "показує доступні пакети на сторінці."
+
+msgid "display the signed-in user’s active listing promotions."
+msgstr "показує активні просування оголошень поточного користувача."
+
+msgid "Domains (one per line)"
+msgstr "Домени (по одному в рядку)"
+
+msgid "Duration (days)"
+msgstr "Тривалість (днів)"
+
+msgid "Email addresses (one per line)"
+msgstr "Адреси електронної пошти (по одній у рядку)"
+
+msgid "Enabled"
+msgstr "Увімкнено"
+
+msgid "Featured"
+msgstr "Рекомендоване"
+
+msgid "Featured for 7 days"
+msgstr "Рекомендоване на 7 днів"
+
+msgid "Freemius"
+msgstr "Freemius"
+
+msgid "Freemius plan ID per package"
+msgstr "ID тарифного плану Freemius для кожного пакета"
+
+msgid "Freemius product, webhook secret and a plan ID for this package must be configured first."
+msgstr "Спочатку налаштуйте ID продукту Freemius, секрет webhook і ID тарифного плану для цього пакета."
+
+msgid "Gateway / status"
+msgstr "Платіжний сервіс / статус"
+
+msgid "Grant promotion"
+msgstr "Надати просування"
+
+msgid "Highlight"
+msgstr "Виділення"
+
+msgid "HivePress is not detected. Install and activate HivePress to use listing promotion."
+msgstr "HivePress не знайдено. Встановіть та активуйте HivePress, щоб користуватися просуванням оголошень."
+
 msgid "HivePress listing promotion tools by UAServer."
 msgstr "Інструменти просування оголошень HivePress від UAServer."
+
+msgid "Invalid listing or package."
+msgstr "Недійсне оголошення або пакет."
+
+msgid "Invalid listing, promotion type or duration."
+msgstr "Недійсне оголошення, тип або тривалість просування."
+
+msgid "Invalid purchase request."
+msgstr "Некоректний запит на купівлю."
+
+msgid "Listing"
+msgstr "Оголошення"
+
+msgid "Listing Promotion"
+msgstr "Просування оголошень"
+
+msgid "Listing promotions"
+msgstr "Просування оголошення"
+
+msgid "More UAServer projects"
+msgstr "Інші проєкти UAServer"
+
+msgid "My promotion history"
+msgstr "Історія моїх просувань"
+
+msgid "No active promotions."
+msgstr "Немає активних просувань."
+
+msgid "No transactions yet."
+msgstr "Транзакцій поки немає."
+
+msgid "Package"
+msgstr "Пакет"
+
+msgid "Package name"
+msgstr "Назва пакета"
+
+msgid "Paid checkout is not enabled until a payment provider is configured. Do not advertise package sales before payment verification is connected."
+msgstr "Оплата не працюватиме, доки не налаштовано платіжний сервіс. Не пропонуйте купівлю пакетів до підключення перевірки платежів."
+
+msgid "Payee"
+msgstr "Отримувач платежу"
+
+msgid "Payment"
+msgstr "Оплата"
+
+msgid "Payment instructions"
+msgstr "Інструкції з оплати"
+
+msgid "Payment link"
+msgstr "Посилання на оплату"
+
+msgid "Payment method"
+msgstr "Спосіб оплати"
+
+msgid "Payments"
+msgstr "Платежі"
+
+msgid "Payments & transactions"
+msgstr "Платежі та транзакції"
+
+msgid "Permission denied."
+msgstr "Недостатньо прав для виконання цієї дії."
+
+msgid "Plan ID"
+msgstr "ID тарифного плану"
+
+msgid "Please sign in to promote your listings."
+msgstr "Увійдіть, щоб просувати свої оголошення."
+
+msgid "Please sign in to view your promotions."
+msgstr "Увійдіть, щоб переглянути свої просування."
+
+msgid "Price"
+msgstr "Ціна"
+
+msgid "Privat Konvert"
+msgstr "Приват Конверт"
+
+msgid "Privat Konvert payment link is not configured."
+msgstr "Посилання на оплату через Приват Конверт не налаштовано."
+
+msgid "Product / plugin ID"
+msgstr "ID продукту / плагіна"
+
+msgid "Promote your listing"
+msgstr "Просування вашого оголошення"
+
+msgid "Promotion"
+msgstr "Просування"
+
+msgid "Promotion type"
+msgstr "Тип просування"
+
+msgid "Promotion types"
+msgstr "Типи просування"
+
+msgid "Promotions"
+msgstr "Просування"
+
+msgid "Recent transactions"
+msgstr "Останні транзакції"
+
+msgid "Refund / revoke"
+msgstr "Повернення / скасування"
+
+msgid "Save packages"
+msgstr "Зберегти пакети"
+
+msgid "Save payment settings"
+msgstr "Зберегти налаштування оплати"
+
+msgid "Settings saved."
+msgstr "Налаштування збережено."
+
+msgid "Shortcodes"
+msgstr "Шорткоди"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "This account is not on the whitelist."
+msgstr "Цей обліковий запис відсутній у білому списку."
+
+msgid "Top"
+msgstr "Угорі"
+
+msgid "Top placement for 3 days"
+msgstr "Розміщення угорі на 3 дні"
+
+msgid "Transaction not found."
+msgstr "Транзакцію не знайдено."
+
+msgid "UA Listing Promotion"
+msgstr "UA Listing Promotion"
+
+msgid "UA Listing Promotion — payments"
+msgstr "UA Listing Promotion — платежі"
+
+msgid "UA Listing Promotion:"
+msgstr "UA Listing Promotion:"
+
+msgid "Used to verify the x-signature header. Never exposed to visitors."
+msgstr "Використовується для перевірки заголовка x-signature. Ніколи не передається відвідувачам."
+
+msgid "User"
+msgstr "Користувач"
+
+msgid "VIP"
+msgstr "VIP"
+
+msgid "VIP for 7 days"
+msgstr "VIP на 7 днів"
+
+msgid "Webhook secret key"
+msgstr "Секретний ключ webhook"
+
+msgid "Whitelist"
+msgstr "Білий список"
+
+msgid "Whitelist activation — select listing"
+msgstr "Активація за білим списком — виберіть оголошення"
+
+msgid "You do not have any listings yet."
+msgstr "У вас ще немає оголошень."
+
+msgid "Your listing"
+msgstr "Ваше оголошення"
+
