@@ -8,24 +8,20 @@ Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free HivePress listing promotion tools for WordPress marketplaces. The free edition includes listing promotion labels, featured status synchronization and automatic expiry; paid checkout is available in the separate UAServer PRO edition.
+Free HivePress listing promotion tools for WordPress marketplaces. The free edition includes featured status synchronization, top-placement ordering, promotion labels and automatic expiry. Paid checkout is available only in the separate UAServer PRO edition.
 
 == Description ==
 
-UA Listing Promotion adds promotion management to HivePress marketplaces without requiring WooCommerce.
+UA Listing Promotion extends HivePress without requiring WooCommerce.
 
-Planned features include:
-* Featured listing display.
-* Move listings to the top of category and search results.
-* VIP and urgent listing labels.
-* Homepage and category placements.
-* Scheduled repeat boosts.
-* Configurable promotion packages and durations.
-* Payment history and promotion expiry management.
-* Optional WooCommerce add-on.
-* Ukrainian and English translations.
+The free edition includes:
+* Featured listing flag support.
+* Top placement ordering in HivePress listing archives.
+* VIP, featured, top and highlighted promotion labels.
+* Promotion expiry scheduling.
+* Ukrainian and English translation infrastructure.
 
-The commercial edition is distributed separately by UAServer. The WordPress.org edition will contain the free feature set.
+The commercial PRO edition adds customer purchase forms, transaction history, Freemius webhook activation, Privat Konvert trust-based activation, whitelist activation, payment reconciliation, optional UAPM Pay Box settings reuse and GitHub Releases updates.
 
 == Installation ==
 
@@ -37,17 +33,17 @@ The commercial edition is distributed separately by UAServer. The WordPress.org 
 
 = Does this plugin require WooCommerce? =
 
-No. The standalone edition is designed to work with HivePress without WooCommerce. A separate WooCommerce add-on is planned.
+No. The core plugin works with HivePress without WooCommerce. A separate WooCommerce add-on may be added independently.
 
-= Does this initial package already process promotion payments? =
+= Does the free edition process paid promotion orders? =
 
-No. This initial repository setup establishes the plugin packaging and release infrastructure. Promotion features and payment processing are still under development.
+No. Paid checkout and transaction management are part of the separate UAServer PRO edition.
 
 == Changelog ==
 
-= 0.1.0 =
-* Initial plugin scaffold.
+= 0.3.0 =
+* Added featured and top placement integration for HivePress listings.
+* Added VIP, featured, top and highlight labels.
+* Added automatic promotion expiry.
+* Updated the free edition documentation.
 * Added Ukrainian and English translation infrastructure.
-* Added optional UA Project Manager service registration.
-* Added GitHub Releases updater to the PRO package.
-* Added automated PRO and WordPress.org package builds.
