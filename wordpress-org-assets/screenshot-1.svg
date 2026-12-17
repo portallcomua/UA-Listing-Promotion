@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<rect width="1280" height="800" fill="#f4f6f8"/><rect width="1280" height="90" fill="#17324d"/>
+<text x="58" y="58" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#fff">Marketplace listing promotion</text>
+<text x="58" y="155" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#17324d">Choose how to promote your listing</text>
+<g font-family="Arial,sans-serif"><rect x="58" y="205" width="350" height="450" rx="18" fill="#fff" stroke="#d5dde5" stroke-width="2"/><rect x="465" y="205" width="350" height="450" rx="18" fill="#fff" stroke="#d5dde5" stroke-width="2"/><rect x="872" y="205" width="350" height="450" rx="18" fill="#fff" stroke="#d5dde5" stroke-width="2"/>
+<text x="88" y="265" font-size="27" font-weight="700" fill="#17324d">Featured</text><text x="495" y="265" font-size="27" font-weight="700" fill="#17324d">Top boost</text><text x="902" y="265" font-size="27" font-weight="700" fill="#17324d">VIP</text>
+<text x="88" y="325" font-size="19" fill="#526575">Highlight your listing</text><text x="495" y="325" font-size="19" fill="#526575">Move up in results</text><text x="902" y="325" font-size="19" fill="#526575">Premium placement</text>
+<rect x="88" y="555" width="290" height="58" rx="9" fill="#f4b942"/><rect x="495" y="555" width="290" height="58" rx="9" fill="#f4b942"/><rect x="902" y="555" width="290" height="58" rx="9" fill="#f4b942"/>
+<text x="233" y="592" font-size="20" text-anchor="middle" font-weight="700" fill="#17324d">Select package</text><text x="640" y="592" font-size="20" text-anchor="middle" font-weight="700" fill="#17324d">Select package</text><text x="1047" y="592" font-size="20" text-anchor="middle" font-weight="700" fill="#17324d">Select package</text></g></svg>
