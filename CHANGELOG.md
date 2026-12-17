@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — Packaging workflow corrections
+
+- Corrected WordPress Update URI handling for the PRO updater.
+- Added PHP 8.2 setup and gettext validation to CI.
+- Removed illustrative placeholder screenshots from WordPress.org release assets.
+
+
 ## 0.1.0 — Initial foundation
 
 - Established the WordPress plugin bootstrap and metadata.
