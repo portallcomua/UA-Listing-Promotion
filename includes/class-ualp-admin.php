@@ -14,9 +14,9 @@ final class UALP_Admin {
 
     public static function defaults() {
         return array(
-            array('id' => 'featured-7', 'name' => __('Featured for 7 days', 'ua-listing-promotion'), 'price' => '100', 'duration' => 7, 'types' => array('featured'), 'enabled' => 1),
-            array('id' => 'top-3', 'name' => __('Top placement for 3 days', 'ua-listing-promotion'), 'price' => '75', 'duration' => 3, 'types' => array('top'), 'enabled' => 1),
-            array('id' => 'vip-7', 'name' => __('VIP for 7 days', 'ua-listing-promotion'), 'price' => '150', 'duration' => 7, 'types' => array('vip', 'featured', 'highlight'), 'enabled' => 1),
+            array('id' => 'featured-7', 'name' => __('Featured for 7 days', 'ua-listing-promotion'), 'price' => '0', 'duration' => 7, 'types' => array('featured'), 'enabled' => 1),
+            array('id' => 'top-3', 'name' => __('Top placement for 3 days', 'ua-listing-promotion'), 'price' => '0', 'duration' => 3, 'types' => array('top'), 'enabled' => 1),
+            array('id' => 'vip-7', 'name' => __('VIP for 7 days', 'ua-listing-promotion'), 'price' => '0', 'duration' => 7, 'types' => array('vip', 'featured', 'highlight'), 'enabled' => 1),
         );
     }
 
@@ -42,7 +42,7 @@ final class UALP_Admin {
         ?>
         <div class="wrap ualp-admin">
             <h1><?php esc_html_e('UA Listing Promotion', 'ua-listing-promotion'); ?></h1>
-            <p><?php esc_html_e('Configure the promotion packages shown to marketplace users. Prices are stored in the site currency; payment gateways are configured separately.', 'ua-listing-promotion'); ?></p>
+            <p><?php esc_html_e('Configure the promotion packages shown to marketplace users. Set prices in the site's currency; default prices are zero until configured.', 'ua-listing-promotion'); ?></p>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                 <input type="hidden" name="action" value="ualp_save_packages">
                 <?php wp_nonce_field('ualp_save_packages'); ?>
