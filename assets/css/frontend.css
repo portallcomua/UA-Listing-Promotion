@@ -1,0 +1,17 @@
+.ualp-store,.ualp-dashboard{margin:1.25rem 0}
+.ualp-package{border:1px solid #dcdcde;border-radius:8px;padding:16px;margin:12px 0;background:#fff}
+.ualp-package h4{margin:0 0 8px}
+.ualp-package form,.ualp-store form{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.ualp-package label,.ualp-store label{display:flex;flex-direction:column;gap:5px}
+.ualp-package select,.ualp-store select{min-width:180px;max-width:100%;padding:8px}
+.ualp-package button,.ualp-store button{background:#2271b1;color:#fff;border:0;border-radius:4px;padding:10px 16px;cursor:pointer}
+.ualp-package button:hover,.ualp-store button:hover{background:#135e96}
+.ualp-dashboard table{width:100%;border-collapse:collapse}
+.ualp-dashboard th,.ualp-dashboard td{border:1px solid #dcdcde;padding:9px;text-align:left}
+.ualp-badges{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0}
+.ualp-badge{display:inline-block;padding:3px 8px;border-radius:4px;background:#e5e7eb;color:#111827;font-size:11px;font-weight:700;line-height:1.4}
+.ualp-badge--vip{background:#fef3c7;color:#92400e}
+.ualp-badge--featured{background:#dbeafe;color:#1e40af}
+.ualp-badge--top{background:#dcfce7;color:#166534}
+.ualp-badge--highlight{background:#fce7f3;color:#9d174d}
+@media(max-width:600px){.ualp-package form,.ualp-store form{align-items:stretch;flex-direction:column}.ualp-package select,.ualp-store select{width:100%}.ualp-dashboard{overflow-x:auto}}
