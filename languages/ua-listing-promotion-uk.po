@@ -12,7 +12,6 @@ msgstr "UA Listing Promotion:"
 
 #: includes/class-ualp-core.php
 msgid "HivePress is not detected. Install and activate HivePress to use listing promotion."
-
 msgstr "HivePress не знайдено. Встановіть та активуйте HivePress, щоб користуватися просуванням оголошень."
 
 #: includes/class-ualp-core.php
