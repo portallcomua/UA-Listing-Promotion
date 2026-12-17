@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
-<rect width="1280" height="800" fill="#f4f6f8"/><rect width="1280" height="90" fill="#17324d"/>
-<text x="58" y="58" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#fff">Promotion management</text>
-<rect x="58" y="145" width="1164" height="570" rx="16" fill="#fff" stroke="#d5dde5" stroke-width="2"/>
-<text x="95" y="210" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#17324d">Your active promotions</text>
-<g font-family="Arial,sans-serif" font-size="20" fill="#526575"><text x="95" y="285">Listing</text><text x="600" y="285">Promotion</text><text x="875" y="285">Expires</text><path d="M95 310h1085" stroke="#d5dde5" stroke-width="2"/>
-<text x="95" y="370" fill="#17324d">Vintage book collection</text><text x="600" y="370">Featured</text><text x="875" y="370">7 days left</text><path d="M95 405h1085" stroke="#e6ebef" stroke-width="2"/>
-<text x="95" y="465" fill="#17324d">Classic novel</text><text x="600" y="465">Top boost</text><text x="875" y="465">2 days left</text><path d="M95 500h1085" stroke="#e6ebef" stroke-width="2"/>
-<text x="95" y="560" fill="#17324d">Children's encyclopedia</text><text x="600" y="560">VIP</text><text x="875" y="560">14 days left</text></g></svg>
