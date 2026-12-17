@@ -16,7 +16,7 @@
  */
 if (!defined('ABSPATH')) { exit; }
 
-define('UALP_VERSION', '0.1.0');
+define('UALP_VERSION', '0.2.0');
 define('UALP_FILE', __FILE__);
 define('UALP_PATH', plugin_dir_path(__FILE__));
 define('UALP_URL', plugin_dir_url(__FILE__));
@@ -27,9 +27,11 @@ if (!defined('UALP_REPO')) { define('UALP_REPO', 'portallcomua/UA-Listing-Promot
 
 require_once UALP_PATH . 'includes/class-ualp-i18n.php';
 require_once UALP_PATH . 'includes/class-ualp-core.php';
+require_once UALP_PATH . 'includes/class-ualp-engine.php';
 
 UALP_I18n::init();
 UALP_Core::instance();
+UALP_Engine::init();
 
 if (UALP_EDITION !== 'wporg') {
     require_once UALP_PATH . 'includes/class-ualp-updater.php';
@@ -39,4 +41,6 @@ if (UALP_EDITION !== 'wporg') {
 }
 
 register_activation_hook(__FILE__, array('UALP_Core', 'activate'));
+register_activation_hook(__FILE__, array('UALP_Engine', 'activate'));
 register_deactivation_hook(__FILE__, array('UALP_Core', 'deactivate'));
+register_deactivation_hook(__FILE__, array('UALP_Engine', 'deactivate'));
