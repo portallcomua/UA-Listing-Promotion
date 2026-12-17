@@ -1,0 +1,33 @@
+<?php
+if (!defined('ABSPATH')) { exit; }
+
+/**
+ * Optional UA Project Manager bridge.
+ * Registers this product for UAPM administration only. Promotion purchases and
+ * their transaction ledger will remain independent from UAPM.
+ */
+final class UALP_PayBox {
+    const SERVICE_SLUG = 'ua-listing-promotion';
+    const SERVICE_NAME = 'UA Listing Promotion';
+
+    public static function init() {
+        if (!class_exists('UAPM\\PayBox\\UPB_Services')) { return; }
+        self::register_service();
+    }
+
+    public static function register_service() {
+        $class = 'UAPM\\PayBox\\UPB_Services';
+        if (!class_exists($class) || !is_callable(array($class, 'by_slug')) || !is_callable(array($class, 'register'))) {
+            return 0;
+        }
+
+        $existing = call_user_func(array($class, 'by_slug'), self::SERVICE_SLUG);
+        if (is_array($existing) && !empty($existing['id'])) { return (int) $existing['id']; }
+
+        return (int) call_user_func(array($class, 'register'), self::SERVICE_SLUG, self::SERVICE_NAME, array(
+            'service_type' => 'license',
+            'description'  => 'UA Listing Promotion PRO plugin service.',
+            'enabled'      => 0,
+        ));
+    }
+}
