@@ -10,7 +10,8 @@ document.addEventListener('DOMContentLoaded', function () {
         var row = source.cloneNode(true);
         row.querySelectorAll('input').forEach(function (input) {
             input.name = input.name.replace(/packages\[\d+\]/, 'packages[' + index + ']');
-            if (input.type === 'checkbox') input.checked = false;
+            if (/\[id\]$/.test(input.name)) input.value = 'package-' + Date.now() + '-' + index;
+            else if (input.type === 'checkbox') input.checked = false;
             else if (input.type === 'number') input.value = input.name.indexOf('[duration]') !== -1 ? '7' : '0';
             else input.value = '';
         });
