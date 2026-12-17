@@ -20,10 +20,11 @@ final class UALP_Engine {
         add_filter('manage_hp_listing_posts_columns', array(__CLASS__, 'admin_column'));
         add_action('manage_hp_listing_posts_custom_column', array(__CLASS__, 'render_admin_column'), 10, 2);
         add_action('wp_enqueue_scripts', array(__CLASS__, 'frontend_assets'));
+        add_filter('posts_clauses', array(__CLASS__, 'prioritize_top_listings'), 30, 2);
     }
 
     public static function frontend_assets() {
-        wp_enqueue_style('ualp-frontend', UALP_URL . 'assets/css/admin.css', array(), UALP_VERSION);
+        wp_enqueue_style('ualp-frontend', UALP_URL . 'assets/css/frontend.css', array(), UALP_VERSION);
     }
 
     public static function schedule_expiration() {
@@ -88,6 +89,7 @@ final class UALP_Engine {
                 $item['updated_at'] = $now;
                 update_post_meta($listing_id, self::META_KEY, array_values($items));
                 self::sync_hivepress_featured($listing_id);
+                self::sync_top_meta($listing_id);
                 do_action('ualp_promotion_granted', $listing_id, $type, $item);
                 return $item;
             }
@@ -106,6 +108,7 @@ final class UALP_Engine {
         $items[] = $record;
         update_post_meta($listing_id, self::META_KEY, $items);
         self::sync_hivepress_featured($listing_id);
+        self::sync_top_meta($listing_id);
         do_action('ualp_promotion_granted', $listing_id, $type, $record);
         return $record;
     }
@@ -118,6 +121,7 @@ final class UALP_Engine {
         }));
         update_post_meta($listing_id, self::META_KEY, $items);
         self::sync_hivepress_featured($listing_id);
+        self::sync_top_meta($listing_id);
         do_action('ualp_promotion_revoked', $listing_id, $type);
         return true;
     }
@@ -140,6 +144,7 @@ final class UALP_Engine {
             if (count($active) !== count($items)) {
                 update_post_meta($listing_id, self::META_KEY, $active);
                 self::sync_hivepress_featured($listing_id);
+                self::sync_top_meta($listing_id);
                 do_action('ualp_promotions_expired', $listing_id, $items, $active);
             }
         }
@@ -163,6 +168,35 @@ final class UALP_Engine {
             $listing->fill(array('featured' => $original))->save(array('featured'));
             delete_post_meta($listing_id, $original_key);
         }
+    }
+
+    /** Keep the maximum active top-placement expiry in a sortable meta field. */
+    public static function sync_top_meta($listing_id) {
+        $until = 0;
+        foreach (self::get_promotions($listing_id, true) as $item) {
+            if (isset($item['type'], $item['expires_at']) && 'top' === $item['type']) {
+                $until = max($until, (int) $item['expires_at']);
+            }
+        }
+        if ($until > time()) {
+            update_post_meta($listing_id, '_ualp_top_until', $until);
+        } else {
+            delete_post_meta($listing_id, '_ualp_top_until');
+        }
+    }
+
+    /** Pin promoted listings first in native WordPress/HivePress listing archives. */
+    public static function prioritize_top_listings($clauses, $query) {
+        if (is_admin() || !$query instanceof WP_Query) { return $clauses; }
+        $type = $query->get('post_type');
+        if ('hp_listing' !== $type && !(is_array($type) && in_array('hp_listing', $type, true))) { return $clauses; }
+        global $wpdb;
+        if (false === strpos($clauses['join'], 'ualp_top_order')) {
+            $clauses['join'] .= " LEFT JOIN {$wpdb->postmeta} AS ualp_top_order ON ({$wpdb->posts}.ID = ualp_top_order.post_id AND ualp_top_order.meta_key = '_ualp_top_until' AND CAST(ualp_top_order.meta_value AS UNSIGNED) > " . (int) time() . ")";
+        }
+        $existing = trim((string) $clauses['orderby']);
+        $clauses['orderby'] = " (ualp_top_order.meta_value IS NOT NULL) DESC, CAST(ualp_top_order.meta_value AS UNSIGNED) DESC" . ($existing ? ', ' . $existing : '');
+        return $clauses;
     }
 
     public static function add_listing_badges($blocks, $template) {
