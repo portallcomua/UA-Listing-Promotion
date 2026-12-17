@@ -73,8 +73,8 @@ final class UALP_Commerce {
             'whitelist_domains' => '',
         ));
         // Reuse the existing UAPM Pay Box service when it is available; the plugin remains standalone.
-        if (class_exists('UAPM\\\\PayBox\\\\UPB_Services')) {
-            $service_class = 'UAPM\\\\PayBox\\\\UPB_Services';
+        if (class_exists('UAPM\\PayBox\\UPB_Services')) {
+            $service_class = 'UAPM\\PayBox\\UPB_Services';
             if (is_callable(array($service_class, 'by_slug'))) {
                 $service = call_user_func(array($service_class, 'by_slug'), 'ua-listing-promotion');
                 if (is_array($service)) {
@@ -261,7 +261,7 @@ final class UALP_Commerce {
             wp_redirect(esc_url_raw($url)); exit;
         }
         $plans = get_option('ualp_freemius_plan_map', array());
-        $plan = isset($plans[$package_id]) ? sanitize_text_field($plans[$package_id]) : '';\n        if (!$plan && class_exists('UAPM\\\\PayBox\\\\UPB_Services')) { $svc = call_user_func(array('UAPM\\\\PayBox\\\\UPB_Services', 'by_slug'), 'ua-listing-promotion'); $plan = is_array($svc) ? sanitize_text_field($svc['freemius_plan_id'] ?? '') : ''; }
+        $plan = isset($plans[$package_id]) ? sanitize_text_field($plans[$package_id]) : '';\n        if (!$plan && class_exists('UAPM\\PayBox\\UPB_Services')) { $svc = call_user_func(array('UAPM\\PayBox\\UPB_Services', 'by_slug'), 'ua-listing-promotion'); $plan = is_array($svc) ? sanitize_text_field($svc['freemius_plan_id'] ?? '') : ''; }
         if (empty($s['freemius_product_id']) || empty($s['freemius_secret_key']) || !$plan) {
             wp_die(esc_html__('Freemius product, webhook secret and a plan ID for this package must be configured first.', 'ua-listing-promotion'));
         }
