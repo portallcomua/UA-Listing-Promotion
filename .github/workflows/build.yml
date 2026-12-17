@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ualp-release-\${{ github.ref }}
+  group: ualp-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           for file in languages/*.po; do
-            msgfmt "$file" -o "\${file%.po}.mo"
+            msgfmt "$file" -o "${file%.po}.mo"
           done
 
       - name: Build PRO and WordPress.org packages
@@ -80,8 +80,8 @@ jobs:
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: \${{ github.ref == 'refs/heads/main' && format('v{0}', steps.version.outputs.version) || github.ref_name }}
-          target_commitish: \${{ github.sha }}
+          tag_name: ${{ github.ref == 'refs/heads/main' && format('v{0}', steps.version.outputs.version) || github.ref_name }}
+          target_commitish: ${{ github.sha }}
           overwrite_files: true
           generate_release_notes: true
           files: |
