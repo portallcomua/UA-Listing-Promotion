@@ -335,6 +335,18 @@ final class UALP_Commerce {
         if (!$payment_id) { return new WP_REST_Response(array('error'=>'Missing payment identifier.'),400); }
         global $wpdb;
         $table = self::table();
+        if (in_array($event, array('payment.refund','payment.dispute.closed','payment.dispute.lost','license.cancelled','license.canceled','license.deactivated','license.expired','license.deleted'), true)) {
+            $ref = (string)self::value($payment,'id',self::value($data,'id',''));
+            $old = $ref ? $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE gateway='freemius' AND gateway_ref=%s",$ref)) : null;
+            if (!$old && $package_id && $email) {
+                $old = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE gateway='freemius' AND package_id=%s AND LOWER(user_email)=LOWER(%s) AND status='active' ORDER BY id DESC LIMIT 1",$package_id,$email));
+            }
+            if ($old) {
+                foreach ((array)json_decode($old->promotion_types,true) as $type) { UALP_Engine::revoke((int)$old->listing_id,$type); }
+                $wpdb->update($table,array('status'=>'refunded','updated_at'=>current_time('mysql',true),'notes'=>'Promotion revoked by signed Freemius refund/revocation webhook.'),array('id'=>(int)$old->id));
+            }
+            return new WP_REST_Response(array('received'=>true,'revoked'=>(bool)$old),200);
+        }
         $existing = $wpdb->get_row($wpdb->prepare("SELECT id,status FROM {$table} WHERE gateway='freemius' AND gateway_ref=%s",$payment_id));
         if ($existing) { return new WP_REST_Response(array('received'=>true,'duplicate'=>true),200); }
         $matches = $wpdb->get_results($wpdb->prepare("SELECT * FROM {$table} WHERE gateway='freemius' AND status='pending' AND package_id=%s AND LOWER(user_email)=LOWER(%s) ORDER BY id DESC LIMIT 2",$package_id,$email));
@@ -342,17 +354,6 @@ final class UALP_Commerce {
         if (count($matches) !== 1) { return new WP_REST_Response(array('error'=>'More than one pending order matches this payment. Cancel duplicate checkouts and retry.'),409); }
         $tx = $matches[0];
         $amount = (float)self::value($payment,'gross',self::value($payment,'amount',0));
-        if (in_array($event, array('payment.refund','payment.dispute.closed','payment.dispute.lost','license.cancelled','license.canceled','license.deactivated','license.expired','license.deleted'), true)) {
-            $ref = (string)self::value($payment,'id',self::value($data,'id',''));
-            if ($ref) {
-                $old = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE gateway='freemius' AND gateway_ref=%s",$ref));
-                if ($old) {
-                    foreach ((array)json_decode($old->promotion_types,true) as $type) { UALP_Engine::revoke((int)$old->listing_id,$type); }
-                    $wpdb->update($table,array('status'=>'refunded','updated_at'=>current_time('mysql',true),'notes'=>'Promotion revoked by signed Freemius refund/revocation webhook.'),array('id'=>(int)$old->id));
-                }
-            }
-            return new WP_REST_Response(array('received'=>true,'revoked'=>true),200);
-        }
         if ('payment.created' !== $event || $amount <= 0) { return new WP_REST_Response(array('received'=>true,'ignored'=>true),200); }
         $types = json_decode($tx->promotion_types,true);
         foreach ((array)$types as $type) { UALP_Engine::grant((int)$tx->listing_id,$type,(int)$tx->duration,'freemius',$payment_id); }
