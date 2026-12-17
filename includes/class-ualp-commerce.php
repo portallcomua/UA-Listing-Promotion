@@ -246,7 +246,7 @@ final class UALP_Commerce {
             foreach ((array)$package['types'] as $type) { UALP_Engine::grant($listing_id, $type, (int)$package['duration'], 'privat-trust', $order_key); }
             $wpdb->update(self::table(), array('status'=>'trust_pending','updated_at'=>current_time('mysql',true),'notes'=>'Activated immediately by agreed trust-based Privat Konvert flow; administrator reconciliation required.'), array('order_key'=>$order_key));
             $url = add_query_arg(array('amount'=>$package['price'],'comment'=>$user->user_email), $s['privat_url']);
-            wp_safe_redirect($url); exit;
+            wp_redirect(esc_url_raw($url)); exit;
         }
         $plans = get_option('ualp_freemius_plan_map', array());
         $plan = isset($plans[$package_id]) ? sanitize_text_field($plans[$package_id]) : '';
@@ -299,7 +299,7 @@ final class UALP_Commerce {
         $product = (string)self::value($data,'plugin_id',self::value($license,'plugin_id',''));
         $plan = (string)self::value($license,'plan_id',self::value($event_data,'plan_id',self::value($payment,'plan_id',self::value($data,'plan_id',''))));
         $email = sanitize_email((string)self::value($user,'email',self::value($data,'user.email',self::value($event_data,'email',self::value($license,'email','')))));
-        if ($product && $product !== (string)$s['freemius_product_id']) { return new WP_REST_Response(array('error'=>'Product mismatch.'),403); }
+        if (!$product || $product !== (string)$s['freemius_product_id']) { return new WP_REST_Response(array('error'=>'Product mismatch.'),403); }
         $sandbox = !empty($data['is_sandbox']) || !empty($event_data['is_sandbox']) || !empty($payment['is_sandbox']) || strtolower((string)self::value($data,'environment','')) === 'sandbox';
         if ($sandbox) { return new WP_REST_Response(array('received'=>true,'ignored'=>'sandbox'),200); }
         $plans = get_option('ualp_freemius_plan_map',array());
@@ -312,8 +312,10 @@ final class UALP_Commerce {
         $table = self::table();
         $existing = $wpdb->get_row($wpdb->prepare("SELECT id,status FROM {$table} WHERE gateway='freemius' AND gateway_ref=%s",$payment_id));
         if ($existing) { return new WP_REST_Response(array('received'=>true,'duplicate'=>true),200); }
-        $tx = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE gateway='freemius' AND status='pending' AND package_id=%s AND user_email=%s ORDER BY id DESC LIMIT 1",$package_id,$email));
-        if (!$tx) { return new WP_REST_Response(array('error'=>'No pending order matches this payment.'),404); }
+        $matches = $wpdb->get_results($wpdb->prepare("SELECT * FROM {$table} WHERE gateway='freemius' AND status='pending' AND package_id=%s AND LOWER(user_email)=LOWER(%s) ORDER BY id DESC LIMIT 2",$package_id,$email));
+        if (!$matches) { return new WP_REST_Response(array('error'=>'No pending order matches this payment.'),404); }
+        if (count($matches) !== 1) { return new WP_REST_Response(array('error'=>'More than one pending order matches this payment. Cancel duplicate checkouts and retry.'),409); }
+        $tx = $matches[0];
         $amount = (float)self::value($payment,'gross',self::value($payment,'amount',0));
         if ('payment.created' !== $event || $amount <= 0) { return new WP_REST_Response(array('received'=>true,'ignored'=>true),200); }
         $types = json_decode($tx->promotion_types,true);
