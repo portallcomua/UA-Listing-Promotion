@@ -274,3 +274,7 @@ msgstr "У вас ще немає оголошень."
 msgid "Your listing"
 msgstr "Ваше оголошення"
 
+
+msgid "Payment options are not configured for this package yet."
+msgstr "Для цього пакета ще не налаштовано способи оплати."
+
