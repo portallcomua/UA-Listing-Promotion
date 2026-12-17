@@ -94,4 +94,4 @@ jobs:
             dist/ua-listing-promotion-wporg.zip
             dist/SHA256SUMS.txt
             dist/*.png
-            dist/wordpress-org-assets/*
+            dist/wordpress-org-assets/*.svg
