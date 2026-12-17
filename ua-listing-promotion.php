@@ -28,10 +28,12 @@ if (!defined('UALP_REPO')) { define('UALP_REPO', 'portallcomua/UA-Listing-Promot
 require_once UALP_PATH . 'includes/class-ualp-i18n.php';
 require_once UALP_PATH . 'includes/class-ualp-core.php';
 require_once UALP_PATH . 'includes/class-ualp-engine.php';
+require_once UALP_PATH . 'includes/class-ualp-admin.php';
 
 UALP_I18n::init();
 UALP_Core::instance();
 UALP_Engine::init();
+UALP_Admin::init();
 
 if (UALP_EDITION !== 'wporg') {
     require_once UALP_PATH . 'includes/class-ualp-updater.php';
