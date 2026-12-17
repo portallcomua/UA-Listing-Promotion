@@ -57,7 +57,7 @@ final class UALP_Admin {
                     <tbody id="ualp-package-rows">
                     <?php foreach ($packages as $index => $package) : ?>
                         <tr>
-                            <td><input class="regular-text" required name="packages[<?php echo esc_attr($index); ?>][name]" value="<?php echo esc_attr($package['name'] ?? ''); ?>"></td>
+                            <td><input type="hidden" name="packages[<?php echo esc_attr($index); ?>][id]" value="<?php echo esc_attr($package['id'] ?? ''); ?>"><input class="regular-text" required name="packages[<?php echo esc_attr($index); ?>][name]" value="<?php echo esc_attr($package['name'] ?? ''); ?>"></td>
                             <td><input type="number" min="0" step="0.01" required name="packages[<?php echo esc_attr($index); ?>][price]" value="<?php echo esc_attr($package['price'] ?? '0'); ?>"></td>
                             <td><input type="number" min="1" max="3650" required name="packages[<?php echo esc_attr($index); ?>][duration]" value="<?php echo esc_attr($package['duration'] ?? 7); ?>"></td>
                             <td>
