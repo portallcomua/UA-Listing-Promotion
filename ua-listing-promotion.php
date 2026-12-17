@@ -3,7 +3,7 @@
  * Plugin Name: UA Listing Promotion
  * Plugin URI: https://github.com/portallcomua/UA-Listing-Promotion
  * Description: Listing promotion for HivePress: featured placement, top boosts, VIP placements and promotion packages.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Update URI: https://github.com/portallcomua/UA-Listing-Promotion
  * Requires at least: 6.0
  * Requires PHP: 7.4
