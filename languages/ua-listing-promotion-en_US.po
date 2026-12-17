@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: UA Listing Promotion 0.1.0\n"
+"Language: en_US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"MIME-Version: 1.0\n"
+
+#: includes/class-ualp-core.php
+msgid "UA Listing Promotion:"
+msgstr "UA Listing Promotion:"
+
+#: includes/class-ualp-core.php
+msgid "HivePress is not detected. Install and activate HivePress to use listing promotion."
+msgstr "HivePress is not detected. Install and activate HivePress to use listing promotion."
+
+#: includes/class-ualp-core.php
+msgid "More UAServer projects"
+msgstr "More UAServer projects"
+
+#: includes/class-ualp-core.php
+msgid "All UAServer projects"
+msgstr "All UAServer projects"
+
+#: includes/class-ualp-updater.php
+msgid "HivePress listing promotion tools by UAServer."
+msgstr "HivePress listing promotion tools by UAServer."
