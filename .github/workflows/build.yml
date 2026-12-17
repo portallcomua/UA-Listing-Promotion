@@ -69,6 +69,7 @@ jobs:
           sha256sum dist/*.zip > dist/SHA256SUMS.txt
           mkdir -p dist/wordpress-org-assets
           cp wordpress-org-assets/*.svg dist/wordpress-org-assets/
+          cp dist/*.png dist/wordpress-org-assets/
 
       - uses: actions/upload-artifact@v4
         with:
