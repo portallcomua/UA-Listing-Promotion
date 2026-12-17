@@ -1,0 +1,92 @@
+name: Build plugin packages
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ualp-release-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read plugin version
+        id: version
+        shell: bash
+        run: |
+          VERSION="$(sed -n 's/^ *\* Version: *//p' ua-listing-promotion.php | head -n1 | tr -d '\r')"
+          test -n "$VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gettext librsvg2-bin
+
+      - name: Check PHP syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          find . -path './.git' -prune -o -path './build' -prune -o -path './dist' -prune -o -name '*.php' -type f -print0 | xargs -0 -n1 php -l
+
+      - name: Compile translations
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in languages/*.po; do
+            msgfmt "$file" -o "\${file%.po}.mo"
+          done
+
+      - name: Build PRO and WordPress.org packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf build dist
+          mkdir -p build/pro/ua-listing-promotion build/wporg/ua-listing-promotion dist
+          rsync -a --exclude='.git' --exclude='build' --exclude='dist' --exclude='.github' --exclude='README.md' --exclude='wordpress-org-assets' ./ build/pro/ua-listing-promotion/
+          rsync -a --exclude='.git' --exclude='build' --exclude='dist' --exclude='.github' --exclude='README.md' --exclude='includes/class-ualp-updater.php' --exclude='includes/class-ualp-paybox.php' --exclude='wordpress-org-assets' ./ build/wporg/ua-listing-promotion/
+          sed -i "s/define('UALP_EDITION', 'pro')/define('UALP_EDITION', 'wporg')/" build/wporg/ua-listing-promotion/ua-listing-promotion.php
+          rsvg-convert -w 128 -h 128 wordpress-org-assets/icon.svg > dist/icon-128x128.png
+          rsvg-convert -w 256 -h 256 wordpress-org-assets/icon.svg > dist/icon-256x256.png
+          rsvg-convert -w 772 -h 250 wordpress-org-assets/banner.svg > dist/banner-772x250.png
+          rsvg-convert -w 1544 -h 500 wordpress-org-assets/banner.svg > dist/banner-1544x500.png
+          rsvg-convert -w 1280 -h 800 wordpress-org-assets/screenshot-1.svg > dist/screenshot-1.png
+          rsvg-convert -w 1280 -h 800 wordpress-org-assets/screenshot-2.svg > dist/screenshot-2.png
+          (cd build/pro && zip -qr ../../dist/ua-listing-promotion-pro.zip ua-listing-promotion)
+          (cd build/wporg && zip -qr ../../dist/ua-listing-promotion-wporg.zip ua-listing-promotion)
+          unzip -l dist/ua-listing-promotion-pro.zip | grep -q 'includes/class-ualp-updater.php'
+          unzip -l dist/ua-listing-promotion-pro.zip | grep -q 'includes/class-ualp-paybox.php'
+          if unzip -l dist/ua-listing-promotion-wporg.zip | grep -Eq 'includes/class-ualp-(updater|paybox)\.php'; then echo 'WP.org package contains PRO-only files'; exit 1; fi
+          sha256sum dist/*.zip > dist/SHA256SUMS.txt
+          mkdir -p dist/wordpress-org-assets
+          cp wordpress-org-assets/*.svg dist/wordpress-org-assets/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ua-listing-promotion-packages
+          path: dist/*
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: \${{ github.ref == 'refs/heads/main' && format('v{0}', steps.version.outputs.version) || github.ref_name }}
+          target_commitish: \${{ github.sha }}
+          overwrite_files: true
+          generate_release_notes: true
+          files: |
+            dist/ua-listing-promotion-pro.zip
+            dist/ua-listing-promotion-wporg.zip
+            dist/SHA256SUMS.txt
+            dist/*.png
+            dist/wordpress-org-assets/*
