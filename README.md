@@ -7,6 +7,9 @@ UA Listing Promotion is a HivePress extension for paid promotion of marketplace 
 
 ## Implemented in the current PRO source
 
+- Automatic promotion offer displayed immediately after a new HivePress listing is submitted, with package checkout in a modal.
+- Highlight and Top quick actions added to the listing owner's native HivePress management menu.
+
 - Standalone edition for WordPress + HivePress, without requiring WooCommerce.
 - A separate WooCommerce add-on that exposes promotion packages as virtual products and connects orders to the shared promotion engine.
 - Shared promotion engine for promotion types, durations, activation/expiration, listing ownership checks, payment ledger and administration.
