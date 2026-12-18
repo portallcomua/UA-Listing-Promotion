@@ -1,3 +1,9 @@
+## 0.4.0 — Inline listing promotion
+
+- Show an automatic promotion offer immediately after a new HivePress listing is submitted.
+- Add Highlight and Top quick actions to the listing owner's native management menu.
+- Keep checkout tied to the selected listing and preserve Freemius webhook and Privat Konvert reconciliation flows.
+
 # Changelog\n\n## 0.3.0 — Customer purchase and payment flow\n\n- Added owner-only HivePress listing promotion purchase form and customer transaction history shortcodes.\n- Added transaction ledger, admin reconciliation and whitelist activation.\n- Added signed Freemius production webhook activation with package plan matching.\n- Added trust-based immediate Privat Konvert activation marked for later reconciliation.\n- Added optional UAPM Pay Box settings reuse and top placement archive sorting.\n- Preserved package IDs when editing the package list.\n\n## 0.1.1 — Packaging workflow corrections
 
 - Corrected WordPress Update URI handling for the PRO updater.
