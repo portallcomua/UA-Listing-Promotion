@@ -4,7 +4,7 @@ Tags: hivepress, listings, featured, promotion, marketplace
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.4.3
+Stable tag: 0.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,10 @@ No. The core plugin works with HivePress without WooCommerce. A separate WooComm
 No. Paid checkout and transaction management are part of the separate UAServer PRO edition.
 
 == Changelog ==
+
+= 0.4.4 =
+* Fixed GitHub Update URI response to provide the required version field for WordPress core.
+* Kept the transient updater response compatible with the Plugins screen.
 
 = 0.4.3 =
 * Corrected the WordPress plugin update flow and admin settings entry point.
