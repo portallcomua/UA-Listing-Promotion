@@ -254,13 +254,14 @@ final class UALP_Commerce {
         $gateway = sanitize_key(wp_unslash($_POST['gateway'] ?? ''));
         $package = self::package_by_id($package_id);
         if (!$package || (float)($package['price'] ?? 0) <= 0 || !self::owns_listing($listing_id, $uid) || !in_array($gateway, array('freemius','privat'), true)) { wp_die(esc_html__('Invalid purchase request.', 'ua-listing-promotion')); }
+        if (class_exists('UALP_Frontend')) { delete_user_meta($uid, UALP_Frontend::OFFER_META); }
         $user = wp_get_current_user();
         $s = self::settings();
         $tx = self::insert_transaction(array(
             'user_id'=>$uid,'user_email'=>sanitize_email($user->user_email),'listing_id'=>$listing_id,
             'package_id'=>$package_id,'package_name'=>$package['name'],'promotion_types'=>wp_json_encode($package['types']),
             'duration'=>(int)$package['duration'],'amount'=>(float)$package['price'],'currency'=>$s['currency'],'gateway'=>$gateway,
-            'status'=>'pending','notes'=>'Created from listing owner dashboard.',
+            'status'=>'pending','notes'=>'Created from inline listing promotion offer or owner listing actions.',
         ));
         if (!$tx) { wp_die(esc_html__('Could not create transaction.', 'ua-listing-promotion')); }
         global $wpdb;
