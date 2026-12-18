@@ -12,6 +12,7 @@ final class UALP_Core {
     private function __construct() {
         add_action('plugins_loaded', array($this, 'load'), 20);
         add_filter('plugin_row_meta', array($this, 'plugin_row_meta'), 10, 2);
+        add_filter('plugin_action_links_' . UALP_BASENAME, array($this, 'plugin_action_links'));
         add_action('admin_notices', array($this, 'dependency_notice'));
         add_action('admin_footer', array($this, 'admin_footer_links'));
     }
@@ -41,18 +42,25 @@ final class UALP_Core {
             '</p></div>';
     }
 
+    public function plugin_action_links($links) {
+        $url = admin_url('edit.php?post_type=hp_listing&page=ualp-settings');
+        array_unshift($links, '<a href="' . esc_url($url) . '">' . esc_html__('Settings', 'ua-listing-promotion') . '</a>');
+        return $links;
+    }
+
     public function plugin_row_meta($links, $file) {
         if (UALP_BASENAME !== $file) { return $links; }
         $links[] = '<a href="https://uaserver.pp.ua/" target="_blank" rel="noopener noreferrer">' .
             esc_html__('More UAServer projects', 'ua-listing-promotion') . '</a>';
-        $links[] = '<a href="https://github.com/portallcomua/UA-Listing-Promotion" target="_blank" rel="noopener noreferrer">GitHub</a>';
         return $links;
     }
 
     public function admin_footer_links() {
         if (!current_user_can('manage_options')) { return; }
-        echo '<div style="text-align:center;margin:12px 0 6px;color:#777;font-size:12px;">' .
+        echo '<div class="ualp-admin-promo" style="text-align:center;margin:18px 0 8px;padding:12px 16px;border:1px solid #dcdcde;border-radius:6px;background:#fff;color:#50575e;font-size:13px;">' .
+            '<strong>' . esc_html__('UA Listing Promotion by UAServer', 'ua-listing-promotion') . '</strong> &mdash; ' .
+            esc_html__('Discover tools for WordPress marketplaces and business automation.', 'ua-listing-promotion') . ' ' .
             '<a href="https://uaserver.pp.ua/" target="_blank" rel="noopener noreferrer">' .
-            esc_html__('All UAServer projects', 'ua-listing-promotion') . '</a></div>';
+            esc_html__('Explore UAServer solutions', 'ua-listing-promotion') . '</a></div>';
     }
 }
