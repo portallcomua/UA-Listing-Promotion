@@ -27,7 +27,8 @@ final class UALP_PayBox {
         return (int) call_user_func(array($class, 'register'), self::SERVICE_SLUG, self::SERVICE_NAME, array(
             'service_type' => 'license',
             'description'  => 'UA Listing Promotion PRO plugin service.',
-            'enabled'      => 0,
+            'enabled'      => 1,
+            'payment_mode' => 'both',
         ));
     }
 }
