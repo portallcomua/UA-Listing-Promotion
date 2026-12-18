@@ -41,7 +41,7 @@ Translation sources are stored in languages/. The release workflow compiles PO c
 
 ## Current development status
 
-Version 0.4.1 improves the WordPress admin entry point, updater detection, localized plugin description, admin-only footer promotion and UAPM Pay Box synchronization. Live HivePress theme behavior and payment-provider transactions still require verification on the target site.
+Version 0.4.2 improves the WordPress admin entry point, updater detection, localized plugin description, admin-only footer promotion and UAPM Pay Box synchronization. Live HivePress theme behavior and payment-provider transactions still require verification on the target site.
 
 ## Repository conventions
 
