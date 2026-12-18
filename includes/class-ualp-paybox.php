@@ -22,7 +22,18 @@ final class UALP_PayBox {
         }
 
         $existing = call_user_func(array($class, 'by_slug'), self::SERVICE_SLUG);
-        if (is_array($existing) && !empty($existing['id'])) { return (int) $existing['id']; }
+        if (is_array($existing) && !empty($existing['id'])) {
+            // Earlier versions registered this service as disabled; enable it
+            // without overwriting the payment credentials configured in UAPM.
+            if (empty($existing['enabled']) && is_callable(array($class, 'save'))) {
+                $existing['enabled'] = 1;
+                $existing['service_type'] = 'license';
+                $existing['slug'] = self::SERVICE_SLUG;
+                $existing['name'] = self::SERVICE_NAME;
+                call_user_func(array($class, 'save'), (int) $existing['id'], $existing);
+            }
+            return (int) $existing['id'];
+        }
 
         return (int) call_user_func(array($class, 'register'), self::SERVICE_SLUG, self::SERVICE_NAME, array(
             'service_type' => 'license',
