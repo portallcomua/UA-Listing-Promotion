@@ -4,7 +4,7 @@ Tags: hivepress, listings, featured, promotion, marketplace
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.4.2
+Stable tag: 0.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,11 @@ No. The core plugin works with HivePress without WooCommerce. A separate WooComm
 No. Paid checkout and transaction management are part of the separate UAServer PRO edition.
 
 == Changelog ==
+
+= 0.4.3 =
+* Corrected the WordPress plugin update flow and admin settings entry point.
+* Improved Ukrainian and English plugin metadata, UAPM synchronization and admin-only promotion footer.
+* Kept the free edition on the native WordPress.org updater.
 
 = 0.4.2 =
 * Fixed update detection from the WordPress Plugins screen.

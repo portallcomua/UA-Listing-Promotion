@@ -23,7 +23,7 @@ GitHub Actions builds:
 - ua-listing-promotion-wporg.zip — free WordPress.org package without commercial updater or Pay Box bridge.
 - WordPress.org directory graphics and checksums.
 
-A push to main runs PHP syntax checks, compiles translations and builds both ZIP archives. The workflow publishes or updates a versioned GitHub Release using the plugin header version. Version tags (vX.Y.Z) publish that tagged version.
+A push to main runs PHP syntax checks, compiles translations and builds both ZIP archives. The first main-branch build for a new plugin version creates its GitHub Release. Later pushes do not attempt to overwrite an existing release; increment the plugin version to publish a new release.
 
 ## Languages
 
@@ -41,7 +41,7 @@ Translation sources are stored in languages/. The release workflow compiles PO c
 
 ## Current development status
 
-Version 0.4.2 improves the WordPress admin entry point, updater detection, localized plugin description, admin-only footer promotion and UAPM Pay Box synchronization. Live HivePress theme behavior and payment-provider transactions still require verification on the target site.
+Version 0.4.3 improves the WordPress admin entry point, updater detection, localized plugin description, admin-only footer promotion and UAPM Pay Box synchronization. Live HivePress theme behavior and payment-provider transactions still require verification on the target site.
 
 ## Repository conventions
 
