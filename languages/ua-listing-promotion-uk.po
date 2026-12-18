@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: UA Listing Promotion 0.3.0\n"
+"Project-Id-Version: UA Listing Promotion 0.4.0\n"
 "Language: uk\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -278,3 +278,24 @@ msgstr "Ваше оголошення"
 msgid "Payment options are not configured for this package yet."
 msgstr "Для цього пакета ще не налаштовано способи оплати."
 
+
+msgid "Move to top"
+msgstr "Підняти в топ"
+
+msgid "Your listing is submitted!"
+msgstr "Ваше оголошення додано!"
+
+msgid "Would you like to promote “%s” and attract more attention?"
+msgstr "Бажаєте просунути оголошення «%s» і привернути більше уваги?"
+
+msgid "Promote listing"
+msgstr "Просунути оголошення"
+
+msgid "No, thanks — continue"
+msgstr "Ні, дякую — продовжити"
+
+msgid "Promotion packages are not configured for online payment yet. You can continue using your listing normally."
+msgstr "Пакети просування ще не налаштовані для онлайн-оплати. Ви можете й надалі користуватися оголошенням без просування."
+
+msgid "Close"
+msgstr "Закрити"
