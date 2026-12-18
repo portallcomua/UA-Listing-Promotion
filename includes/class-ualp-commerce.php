@@ -84,8 +84,25 @@ final class UALP_Commerce {
             if (is_callable(array($service_class, 'by_slug'))) {
                 $service = call_user_func(array($service_class, 'by_slug'), 'ua-listing-promotion');
                 if (is_array($service)) {
-                    $map = array('freemius_product_id'=>'freemius_product_id','freemius_secret_key'=>'freemius_secret_key','freemius_checkout_url'=>'freemius_checkout_url','privat_url'=>'privat_konvert_url','privat_payee'=>'privat_konvert_payee','privat_details'=>'privat_konvert_details','whitelist_emails'=>'whitelist_emails','whitelist_domains'=>'whitelist_domains');
-                    foreach ($map as $target=>$source) { if (!empty($service[$source])) { $settings[$target] = $service[$source]; } }
+                    $mode = sanitize_key($service['payment_mode'] ?? 'both');
+                    if (in_array($mode, array('freemius', 'both'), true)) {
+                        foreach (array('freemius_product_id', 'freemius_secret_key', 'freemius_checkout_url') as $key) {
+                            if (!empty($service[$key])) { $settings[$key] = $service[$key]; }
+                        }
+                    } else {
+                        $settings['freemius_product_id'] = '';
+                        $settings['freemius_secret_key'] = '';
+                    }
+                    if (in_array($mode, array('privat', 'both'), true) && !empty($service['privat_konvert_enabled'])) {
+                        foreach (array('privat_url' => 'privat_konvert_url', 'privat_payee' => 'privat_konvert_payee', 'privat_details' => 'privat_konvert_details') as $target => $source) {
+                            if (!empty($service[$source])) { $settings[$target] = $service[$source]; }
+                        }
+                    } else {
+                        $settings['privat_url'] = '';
+                    }
+                    foreach (array('whitelist_emails', 'whitelist_domains') as $key) {
+                        if (!empty($service[$key])) { $settings[$key] = $service[$key]; }
+                    }
                 }
             }
         }
