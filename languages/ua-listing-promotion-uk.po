@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: UA Listing Promotion 0.4.0\n"
+"Project-Id-Version: UA Listing Promotion 0.4.1\n"
 "Language: uk\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -299,3 +299,19 @@ msgstr "Пакети просування ще не налаштовані дл�
 
 msgid "Close"
 msgstr "Закрити"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "UA Listing Promotion by UAServer"
+msgstr "UA Listing Promotion від UAServer"
+
+msgid "Discover tools for WordPress marketplaces and business automation."
+msgstr "Інструменти для маркетплейсів WordPress та автоматизації бізнесу."
+
+msgid "Explore UAServer solutions"
+msgstr "Переглянути рішення UAServer"
+
+msgctxt "Plugin Description of the plugin"
+msgid "Просування оголошень HivePress: виділення, підняття в топ, VIP та платні пакети."
+msgstr "Просування оголошень HivePress: виділення, підняття в топ, VIP та платні пакети."
