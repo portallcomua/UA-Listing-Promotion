@@ -3,14 +3,20 @@ if (!defined('ABSPATH')) { exit; }
 
 /** GitHub Releases updater for the PRO package. */
 final class UALP_Updater {
-    const CACHE = 'ualp_github_release_v1';
+    const CACHE = 'ualp_github_release_v2';
 
     public static function init() {
         add_filter('update_plugins_github.com', array(__CLASS__, 'update_uri'), 10, 4);
         add_filter('pre_set_site_transient_update_plugins', array(__CLASS__, 'inject_update'));
+        add_filter('site_transient_update_plugins', array(__CLASS__, 'inject_update'));
+        add_action('load-plugins.php', array(__CLASS__, 'clear_release_cache'));
         add_filter('plugins_api', array(__CLASS__, 'plugin_info'), 20, 3);
         add_filter('upgrader_source_selection', array(__CLASS__, 'fix_directory'), 10, 4);
         add_action('upgrader_process_complete', array(__CLASS__, 'clear_cache'), 10, 2);
+    }
+
+    public static function clear_release_cache() {
+        delete_site_transient(self::CACHE);
     }
 
     public static function clear_cache($upgrader = null, $options = array()) {
@@ -53,7 +59,7 @@ final class UALP_Updater {
             'slug' => 'ua-listing-promotion',
             'plugin' => UALP_BASENAME,
             'new_version' => $version,
-            'url' => !empty($release['html_url']) ? esc_url_raw($release['html_url']) : 'https://github.com/' . UALP_REPO . '/releases/latest',
+            'url' => 'https://uaserver.pp.ua/',
             'package' => $package,
             'requires' => '6.0',
             'requires_php' => '7.4',
@@ -74,6 +80,8 @@ final class UALP_Updater {
 
     public static function inject_update($transient) {
         if (!is_object($transient)) { return $transient; }
+        if (!isset($transient->response) || !is_array($transient->response)) { $transient->response = array(); }
+        if (!isset($transient->no_update) || !is_array($transient->no_update)) { $transient->no_update = array(); }
         $update = self::payload(self::release());
         if (!$update) { return $transient; }
 
@@ -98,7 +106,7 @@ final class UALP_Updater {
             'slug' => 'ua-listing-promotion',
             'version' => $update->new_version,
             'author' => '<a href="https://uaserver.pp.ua/">UAServer</a>',
-            'homepage' => 'https://github.com/' . UALP_REPO,
+            'homepage' => 'https://uaserver.pp.ua/',
             'requires' => '6.0',
             'requires_php' => '7.4',
             'download_link' => $update->package,
