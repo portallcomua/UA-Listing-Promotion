@@ -11,7 +11,6 @@ UA Listing Promotion is a HivePress extension for paid promotion of marketplace 
 - Highlight and Top quick actions added to the listing owner's native HivePress management menu.
 
 - Standalone edition for WordPress + HivePress, without requiring WooCommerce.
-- A separate WooCommerce add-on that exposes promotion packages as virtual products and connects orders to the shared promotion engine.
 - Shared promotion engine for promotion types, durations, activation/expiration, listing ownership checks, payment ledger and administration.
 - Freemius checkout per configured package plan; activation requires a signed production `payment.created` webhook matching the product, plan, purchaser email and one pending order.
 - Privat Konvert: optional redirect; promotion is activated immediately on redirect and the transaction is marked `trust_pending` for later administrator reconciliation. This is a trust-based instant-activation flow, not confirmation of bank settlement.
@@ -33,9 +32,16 @@ A push to main runs PHP syntax checks, compiles translations and builds both ZIP
 
 Translation sources are stored in languages/. The release workflow compiles PO catalogs into MO files.
 
+## Admin and integrations
+
+- The plugin row contains a direct Settings link to the WordPress admin package screen; payment settings and transaction reconciliation are available under HivePress → Payments.
+- An administrator-only UAServer promotional footer is rendered with the WordPress `admin_footer` hook and never on the public site.
+- The UAPM Pay Box service is registered/enabled when UA Project Manager is present. Existing credentials are preserved and payment mode switches are respected.
+- The PRO updater checks GitHub Releases from the WordPress Plugins screen. The WordPress.org build removes the custom Update URI so the directory's native updater remains in control.
+
 ## Current development status
 
-This initial commit establishes the plugin bootstrap, translation loading, optional UAPM service registration, PRO GitHub updater and automated package workflow. The actual promotion engine, package editor, front-end purchase flow, payment callbacks, payment ledger and WooCommerce add-on remain implementation tasks. They are not represented as finished features.
+Version 0.4.1 improves the WordPress admin entry point, updater detection, localized plugin description, admin-only footer promotion and UAPM Pay Box synchronization. Live HivePress theme behavior and payment-provider transactions still require verification on the target site.
 
 ## Repository conventions
 
