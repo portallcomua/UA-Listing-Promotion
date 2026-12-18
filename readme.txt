@@ -4,11 +4,11 @@ Tags: hivepress, listings, featured, promotion, marketplace
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free HivePress listing promotion tools for WordPress marketplaces. The free edition includes featured status synchronization, top-placement ordering, promotion labels and automatic expiry. Paid checkout is available only in the separate UAServer PRO edition.
+Безкоштовний інструмент просування оголошень HivePress для WordPress-маркетплейсів. Безкоштовна версія підтримує рекомендовані оголошення, підняття в топ, позначки просування та автоматичне завершення терміну. Платна оплата пакетів доступна у PRO-версії UAServer.
 
 == Description ==
 
@@ -40,6 +40,12 @@ No. The core plugin works with HivePress without WooCommerce. A separate WooComm
 No. Paid checkout and transaction management are part of the separate UAServer PRO edition.
 
 == Changelog ==
+
+= 0.4.1 =
+* Improved WordPress admin settings shortcut and updater detection.
+* Localized the plugin description and removed the public GitHub row link.
+* Added an admin-only UAServer promotion footer.
+* Improved UA Project Manager Pay Box payment-mode synchronization.
 
 = 0.4.0 =
 * Added an automatic promotion offer after listing submission.
