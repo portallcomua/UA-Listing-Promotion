@@ -74,7 +74,11 @@ final class UALP_Updater {
 
         $payload = self::payload(self::release());
         if (!$payload) { return $update; }
-        if (!version_compare($payload->new_version, UALP_VERSION, '>')) { return false; }
+
+        // WordPress' update_plugins_{hostname} filter requires "version".
+        // The transient updater uses "new_version", so provide both fields.
+        $payload->version = $payload->new_version;
+        if (!version_compare($payload->version, UALP_VERSION, '>')) { return false; }
         return $payload;
     }
 
