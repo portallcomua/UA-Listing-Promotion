@@ -41,6 +41,11 @@ No. Paid checkout and transaction management are part of the separate UAServer P
 
 == Changelog ==
 
+= 0.4.0 =
+* Added an automatic promotion offer after listing submission.
+* Added Highlight and Top actions to the owner's listing-management menu.
+* Preserved Freemius webhook verification and Privat Konvert admin reconciliation.
+
 = 0.3.0 =
 * Added featured and top placement integration for HivePress listings.
 * Added VIP, featured, top and highlight labels.
