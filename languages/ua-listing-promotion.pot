@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: UA Listing Promotion 0.1.0\n"
+"Project-Id-Version: UA Listing Promotion 0.4.1\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "MIME-Version: 1.0\n"
@@ -23,4 +23,24 @@ msgstr ""
 
 #: includes/class-ualp-updater.php
 msgid "HivePress listing promotion tools by UAServer."
+msgstr ""
+
+msgctxt "Plugin Name of the plugin"
+msgid "UA Listing Promotion"
+msgstr ""
+
+msgctxt "Plugin Description of the plugin"
+msgid "Просування оголошень HivePress: виділення, підняття в топ, VIP та платні пакети."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "UA Listing Promotion by UAServer"
+msgstr ""
+
+msgid "Discover tools for WordPress marketplaces and business automation."
+msgstr ""
+
+msgid "Explore UAServer solutions"
 msgstr ""
